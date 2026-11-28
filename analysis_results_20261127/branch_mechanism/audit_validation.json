@@ -1,0 +1,22 @@
+{
+  "sealed_annotation_hashes_unchanged": true,
+  "original_R_outputs_checked": 600,
+  "original_R_events_checked": 22012,
+  "candidate_ids_and_cross_score_matrices_match_original": true,
+  "selected_argmax_and_entire_committed_blocks_match_original": true,
+  "sampling_reproduced_exactly": true,
+  "sample_slots": 100,
+  "unique_sample_events": 100,
+  "unique_sample_questions": 66,
+  "rival_annotations": 200,
+  "uniform_all_samples_also_in_top_decile": {
+    "gsm8k": 2,
+    "math500": 2
+  },
+  "equal_continuation_consistency_reproduced": true,
+  "previous_exact_revision_decoded_text_check": 600,
+  "new_experiment_model_forwards": 0,
+  "original_experiment_files_modified": false,
+  "chart_visually_inspected": true,
+  "annotation_limits": "One assistant, not independent human annotation; visible text categories are not causal or tokenwise likelihood attribution."
+}

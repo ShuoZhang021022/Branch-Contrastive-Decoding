@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "protocol_path": "../../outline/pending_decisions.json",
+  "model": {
+    "repo_id": "Qwen/Qwen3-8B",
+    "revision": null,
+    "dtype": "bfloat16",
+    "attention": "sdpa"
+  },
+  "datasets": {
+    "gsm8k": {
+      "repo_id": "openai/gsm8k",
+      "revision": null
+    },
+    "math_train": {
+      "repo_id": "EleutherAI/hendrycks_math",
+      "revision": null
+    },
+    "math500": {
+      "repo_id": "HuggingFaceH4/MATH-500",
+      "revision": null
+    }
+  },
+  "prompt_suffix": "Please reason step by step, and put your final answer within \\boxed{}.",
+  "system_prompt": null,
+  "enable_thinking": true,
+  "answer_checking": {
+    "approved_by_user": true,
+    "extract": "last_complete_box_after_closing_think",
+    "gsm8k": "exact_rational_numeric_equivalence",
+    "math500": "math-verify==0.8.0",
+    "float_rounding": 6,
+    "numeric_precision": 15,
+    "strict": true,
+    "allow_set_relation_comp": false,
+    "timeout_seconds": 5,
+    "missing_or_parse_failure": "incorrect",
+    "runtime_error": "halt_evaluation"
+  },
+  "execution": {
+    "gpu_count": 2,
+    "model_replicas": 2,
+    "tensor_parallel": 1,
+    "pipeline_parallel": 1,
+    "max_forward_microbatch": 8,
+    "prefill_chunk_tokens": 256,
+    "cpu_threads_per_worker": 4,
+    "component_gpu_events": false,
+    "attention_backend": "sdpa",
+    "diagnostic_logit_atol": 0.05,
+    "diagnostic_logit_rtol": 0.01,
+    "warmup_and_diagnostics": "fixed_prefix_forward_operations_only_recorded_separately",
+    "gpu_memory_gb": 40,
+    "same_instance": true
+  },
+  "measured": {
+    "entropy_threshold_nats": null,
+    "selected_concurrency": null
+  },
+  "notes": "Measured fields are outputs, not defaults. prepare resolves null revisions to immutable commit SHAs before generation. CPU/microbatch/prefill settings are disclosed engineering choices frozen with the run. No official A100 result has been measured."
+}

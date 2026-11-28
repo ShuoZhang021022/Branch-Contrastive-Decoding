@@ -1,0 +1,1014 @@
+{
+  "scope": "100 fixed test questions per dataset, 3 repetitions; not full benchmark",
+  "bootstrap": {
+    "unit": "paired_question_all_three_repetitions",
+    "replicates": 10000,
+    "seed": 271828
+  },
+  "datasets": {
+    "gsm8k": {
+      "G": {
+        "accuracy": {
+          "mean": 0.9733333333333333,
+          "ci95": {
+            "low": 0.94,
+            "high": 1.0,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": 0.0,
+            "high": 0.0,
+            "degenerate": true
+          },
+          "ratio_vs_G": 1.0,
+          "ratio_ci95": {
+            "low": 1.0,
+            "high": 1.0,
+            "degenerate": true
+          }
+        },
+        "length": {
+          "mean": 2081.106666666667,
+          "ci95": {
+            "low": 1847.0794166666667,
+            "high": 2339.548583333333,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": 0.0,
+            "high": 0.0,
+            "degenerate": true
+          },
+          "ratio_vs_G": 1.0,
+          "ratio_ci95": {
+            "low": 1.0,
+            "high": 1.0,
+            "degenerate": true
+          }
+        },
+        "isolated_latency": {
+          "mean": 101.5916703766833,
+          "ci95": {
+            "low": 77.44986408961007,
+            "high": 129.127464247765,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": 0.0,
+            "high": 0.0,
+            "degenerate": true
+          },
+          "ratio_vs_G": 1.0,
+          "ratio_ci95": {
+            "low": 1.0,
+            "high": 1.0,
+            "degenerate": true
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 4910.897445879877,
+            "requests_per_second": 0.020362876867627843,
+            "committed_tokens_per_second": 43.17968402657352,
+            "peak_allocated_bytes": 20013635072,
+            "peak_reserved_bytes": 41699770368,
+            "estimated_dense_matmul_flops": 3627383480123392
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 4841.489960364997,
+            "requests_per_second": 0.02065479858858595,
+            "committed_tokens_per_second": 42.430533096574464,
+            "peak_allocated_bytes": 19120560640,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 3487665970413568
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 4986.48559210822,
+            "requests_per_second": 0.02005420413893572,
+            "committed_tokens_per_second": 41.4829234295541,
+            "peak_allocated_bytes": 19463135744,
+            "peak_reserved_bytes": 41737519104,
+            "estimated_dense_matmul_flops": 3521418569252864
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 14738.872998353094,
+        "single_gpu_equivalent_requests_per_second": 0.02035433781358464,
+        "amortized_seconds_per_request": 49.129576661176976,
+        "per_gpu": {
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 9897.383037988096,
+            "requests_per_second": 0.02020736180790021
+          },
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 4841.489960364997,
+            "requests_per_second": 0.02065479858858595
+          }
+        },
+        "queue_range_seconds": [
+          4841.489960364997,
+          4986.48559210822
+        ],
+        "model_dense_matmul_flops_estimate": 10636468019789824,
+        "truncation_rate": 0.0,
+        "branches": 0,
+        "committed_tokens": 624332,
+        "actual_processed_positions": 648470,
+        "both_correct_pairs": 292,
+        "both_correct_mean_token_difference": 0.0
+      },
+      "J": {
+        "accuracy": {
+          "mean": 0.9733333333333334,
+          "ci95": {
+            "low": 0.94,
+            "high": 1.0,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": -0.010000000000000009,
+            "high": 0.010000000000000009,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.0000000000000002,
+          "ratio_ci95": {
+            "low": 0.9896907216494847,
+            "high": 1.0103092783505154,
+            "degenerate": false
+          }
+        },
+        "length": {
+          "mean": 2132.53,
+          "ci95": {
+            "low": 1883.0129166666666,
+            "high": 2411.9321666666665,
+            "degenerate": false
+          },
+          "difference_vs_G": 51.42333333333334,
+          "difference_ci95": {
+            "low": -40.04716666666641,
+            "high": 150.08049999999992,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.0247096096307733,
+          "ratio_ci95": {
+            "low": 0.9806511744651816,
+            "high": 1.0724681560807274,
+            "degenerate": false
+          }
+        },
+        "isolated_latency": {
+          "mean": 99.74098305584243,
+          "ci95": {
+            "low": 74.77911124546858,
+            "high": 129.5216769752574,
+            "degenerate": false
+          },
+          "difference_vs_G": -1.8506873208408554,
+          "difference_ci95": {
+            "low": -9.545755738179826,
+            "high": 5.453593835759297,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9817830801090399,
+          "ratio_ci95": {
+            "low": 0.9090316067444174,
+            "high": 1.0511433792576927,
+            "degenerate": false
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 5220.5176759287715,
+            "requests_per_second": 0.01915518847126769,
+            "committed_tokens_per_second": 41.82324695628116,
+            "peak_allocated_bytes": 19862636032,
+            "peak_reserved_bytes": 41701867520,
+            "estimated_dense_matmul_flops": 3998223453323264
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 4976.209340572357,
+            "requests_per_second": 0.02009561759885651,
+            "committed_tokens_per_second": 42.107151379588,
+            "peak_allocated_bytes": 19551320576,
+            "peak_reserved_bytes": 41701867520,
+            "estimated_dense_matmul_flops": 3794765173817344
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 5255.155351176858,
+            "requests_per_second": 0.019028933174659746,
+            "committed_tokens_per_second": 40.31964534645955,
+            "peak_allocated_bytes": 19464818176,
+            "peak_reserved_bytes": 41737519104,
+            "estimated_dense_matmul_flops": 3861657410076672
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 15451.882367677987,
+        "single_gpu_equivalent_requests_per_second": 0.01941511026692356,
+        "amortized_seconds_per_request": 51.50627455892662,
+        "per_gpu": {
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 10475.67302710563,
+            "requests_per_second": 0.01909185209222389
+          },
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 4976.209340572357,
+            "requests_per_second": 0.02009561759885651
+          }
+        },
+        "queue_range_seconds": [
+          4976.209340572357,
+          5255.155351176858
+        ],
+        "model_dense_matmul_flops_estimate": 11654646037217280,
+        "truncation_rate": 0.0,
+        "branches": 4308,
+        "committed_tokens": 639759,
+        "actual_processed_positions": 706977,
+        "both_correct_pairs": 291,
+        "both_correct_mean_token_difference": 41.381443298969074
+      },
+      "C": {
+        "accuracy": {
+          "mean": 0.9733333333333334,
+          "ci95": {
+            "low": 0.94,
+            "high": 1.0,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": -0.010000000000000009,
+            "high": 0.010000000000000009,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.0000000000000002,
+          "ratio_ci95": {
+            "low": 0.9896907216494847,
+            "high": 1.0103092783505154,
+            "degenerate": false
+          }
+        },
+        "length": {
+          "mean": 2064.92,
+          "ci95": {
+            "low": 1821.9029166666664,
+            "high": 2337.4224166666672,
+            "degenerate": false
+          },
+          "difference_vs_G": -16.18666666666667,
+          "difference_ci95": {
+            "low": -101.37266666666656,
+            "high": 70.52041666666709,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9922220869665497,
+          "ratio_ci95": {
+            "low": 0.9516541074036677,
+            "high": 1.0340447506502677,
+            "degenerate": false
+          }
+        },
+        "isolated_latency": {
+          "mean": 101.19485686166831,
+          "ci95": {
+            "low": 75.88037491078177,
+            "high": 131.31428249310392,
+            "degenerate": false
+          },
+          "difference_vs_G": -0.3968135150149486,
+          "difference_ci95": {
+            "low": -7.4510727397321395,
+            "high": 8.294052005972048,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9960940349386552,
+          "ratio_ci95": {
+            "low": 0.9273086763797566,
+            "high": 1.0763109587558264,
+            "degenerate": false
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 4888.6333737149835,
+            "requests_per_second": 0.020455614556345373,
+            "committed_tokens_per_second": 41.304590580609265,
+            "peak_allocated_bytes": 19600632320,
+            "peak_reserved_bytes": 41703964672,
+            "estimated_dense_matmul_flops": 3680721176166400
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 5030.832523517311,
+            "requests_per_second": 0.01987742576055482,
+            "committed_tokens_per_second": 41.79268521008172,
+            "peak_allocated_bytes": 20045602816,
+            "peak_reserved_bytes": 41701867520,
+            "estimated_dense_matmul_flops": 3839041320386560
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 5018.423414323479,
+            "requests_per_second": 0.019926576883604937,
+            "committed_tokens_per_second": 41.30799314548187,
+            "peak_allocated_bytes": 19417981952,
+            "peak_reserved_bytes": 41737519104,
+            "estimated_dense_matmul_flops": 3750351970828288
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 14937.889311555773,
+        "single_gpu_equivalent_requests_per_second": 0.020083158587065147,
+        "amortized_seconds_per_request": 49.79296437185258,
+        "per_gpu": {
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 9907.056788038462,
+            "requests_per_second": 0.02018763032038689
+          },
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 5030.832523517311,
+            "requests_per_second": 0.01987742576055482
+          }
+        },
+        "queue_range_seconds": [
+          4888.6333737149835,
+          5030.832523517311
+        ],
+        "model_dense_matmul_flops_estimate": 11270114467381248,
+        "truncation_rate": 0.0,
+        "branches": 4056,
+        "committed_tokens": 619476,
+        "actual_processed_positions": 684174,
+        "both_correct_pairs": 291,
+        "both_correct_mean_token_difference": -40.34707903780069
+      },
+      "R": {
+        "accuracy": {
+          "mean": 0.9666666666666667,
+          "ci95": {
+            "low": 0.93,
+            "high": 0.9966666666666666,
+            "degenerate": false
+          },
+          "difference_vs_G": -0.006666666666666667,
+          "difference_ci95": {
+            "low": -0.01666666666666672,
+            "high": 0.0,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9931506849315069,
+          "ratio_ci95": {
+            "low": 0.9826373765969802,
+            "high": 1.0,
+            "degenerate": false
+          }
+        },
+        "length": {
+          "mean": 2162.25,
+          "ci95": {
+            "low": 1902.3519166666667,
+            "high": 2455.140583333333,
+            "degenerate": false
+          },
+          "difference_vs_G": 81.14333333333332,
+          "difference_ci95": {
+            "low": -6.807749999999941,
+            "high": 172.60741666666675,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.038990473017561,
+          "ratio_ci95": {
+            "low": 0.9966163272179015,
+            "high": 1.081974714863297,
+            "degenerate": false
+          }
+        },
+        "isolated_latency": {
+          "mean": 102.95055008164294,
+          "ci95": {
+            "low": 79.71147748807292,
+            "high": 129.18388366712415,
+            "degenerate": false
+          },
+          "difference_vs_G": 1.358879704959691,
+          "difference_ci95": {
+            "low": -6.110166776822881,
+            "high": 8.806723319867913,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.0133758968616342,
+          "ratio_ci95": {
+            "low": 0.9441474159355056,
+            "high": 1.0938537567381266,
+            "degenerate": false
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 5499.1382953599095,
+            "requests_per_second": 0.01818466723857054,
+            "committed_tokens_per_second": 39.75095519682566,
+            "peak_allocated_bytes": 19791004672,
+            "peak_reserved_bytes": 41712353280,
+            "estimated_dense_matmul_flops": 4486444225921024
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 5326.490960862488,
+            "requests_per_second": 0.01877408611687714,
+            "committed_tokens_per_second": 39.463504499398084,
+            "peak_allocated_bytes": 20692956160,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 4413320074035200
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 5712.827210377902,
+            "requests_per_second": 0.01750446780857302,
+            "committed_tokens_per_second": 38.4882986834561,
+            "peak_allocated_bytes": 21368208384,
+            "peak_reserved_bytes": 41737519104,
+            "estimated_dense_matmul_flops": 4688635052163072
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 16538.4564666003,
+        "single_gpu_equivalent_requests_per_second": 0.01813954044658613,
+        "amortized_seconds_per_request": 55.12818822200099,
+        "per_gpu": {
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 11211.965505737811,
+            "requests_per_second": 0.017838085561148794
+          },
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 5326.490960862488,
+            "requests_per_second": 0.01877408611687714
+          }
+        },
+        "queue_range_seconds": [
+          5326.490960862488,
+          5712.827210377902
+        ],
+        "model_dense_matmul_flops_estimate": 13588399352119296,
+        "truncation_rate": 0.0,
+        "branches": 4335,
+        "committed_tokens": 648675,
+        "actual_processed_positions": 820203,
+        "both_correct_pairs": 290,
+        "both_correct_mean_token_difference": 36.60344827586207
+      }
+    },
+    "math500": {
+      "G": {
+        "accuracy": {
+          "mean": 0.9733333333333334,
+          "ci95": {
+            "low": 0.94,
+            "high": 0.9966666666666667,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": 0.0,
+            "high": 0.0,
+            "degenerate": true
+          },
+          "ratio_vs_G": 1.0,
+          "ratio_ci95": {
+            "low": 1.0,
+            "high": 1.0,
+            "degenerate": true
+          }
+        },
+        "length": {
+          "mean": 5414.759999999998,
+          "ci95": {
+            "low": 4650.278833333334,
+            "high": 6261.9208333333345,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": 0.0,
+            "high": 0.0,
+            "degenerate": true
+          },
+          "ratio_vs_G": 1.0,
+          "ratio_ci95": {
+            "low": 1.0,
+            "high": 1.0,
+            "degenerate": true
+          }
+        },
+        "isolated_latency": {
+          "mean": 269.5341437400629,
+          "ci95": {
+            "low": 169.141027798232,
+            "high": 396.65901619105284,
+            "degenerate": false
+          },
+          "difference_vs_G": 0.0,
+          "difference_ci95": {
+            "low": 0.0,
+            "high": 0.0,
+            "degenerate": true
+          },
+          "ratio_vs_G": 1.0,
+          "ratio_ci95": {
+            "low": 1.0,
+            "high": 1.0,
+            "degenerate": true
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 15507.162690125406,
+            "requests_per_second": 0.0064486329316502,
+            "committed_tokens_per_second": 34.332134810129766,
+            "peak_allocated_bytes": 23223527424,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 10177243401093120
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 16407.02361697331,
+            "requests_per_second": 0.00609495069517353,
+            "committed_tokens_per_second": 33.03554701044481,
+            "peak_allocated_bytes": 25056153088,
+            "peak_reserved_bytes": 41762684928,
+            "estimated_dense_matmul_flops": 10531110877396992
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 17915.241642754525,
+            "requests_per_second": 0.005581839307227155,
+            "committed_tokens_per_second": 30.701176739217725,
+            "peak_allocated_bytes": 28763025408,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 11038051413786624
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 49829.42794985324,
+        "single_gpu_equivalent_requests_per_second": 0.006020538712624004,
+        "amortized_seconds_per_request": 166.09809316617748,
+        "per_gpu": {
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 33422.40433287993,
+            "requests_per_second": 0.005984009947580167
+          },
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 16407.02361697331,
+            "requests_per_second": 0.00609495069517353
+          }
+        },
+        "queue_range_seconds": [
+          15507.162690125406,
+          17915.241642754525
+        ],
+        "model_dense_matmul_flops_estimate": 31746405692276736,
+        "truncation_rate": 0.0033333333333333335,
+        "branches": 0,
+        "committed_tokens": 1624428,
+        "actual_processed_positions": 1658133,
+        "both_correct_pairs": 292,
+        "both_correct_mean_token_difference": 0.0
+      },
+      "J": {
+        "accuracy": {
+          "mean": 0.97,
+          "ci95": {
+            "low": 0.94,
+            "high": 0.9933333333333333,
+            "degenerate": false
+          },
+          "difference_vs_G": -0.0033333333333333344,
+          "difference_ci95": {
+            "low": -0.020000000000000018,
+            "high": 0.016666666666666496,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9965753424657533,
+          "ratio_ci95": {
+            "low": 0.9797297297297296,
+            "high": 1.0171821305841926,
+            "degenerate": false
+          }
+        },
+        "length": {
+          "mean": 5506.003333333334,
+          "ci95": {
+            "low": 4648.246416666667,
+            "high": 6483.888333333334,
+            "degenerate": false
+          },
+          "difference_vs_G": 91.24333333333327,
+          "difference_ci95": {
+            "low": -199.2787499999982,
+            "high": 414.8098333333316,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.0168508545777348,
+          "ratio_ci95": {
+            "low": 0.9628629060588847,
+            "high": 1.0742088944744463,
+            "degenerate": false
+          }
+        },
+        "isolated_latency": {
+          "mean": 237.3647026444475,
+          "ci95": {
+            "low": 158.46737603246075,
+            "high": 335.0798259858833,
+            "degenerate": false
+          },
+          "difference_vs_G": -32.169441095615426,
+          "difference_ci95": {
+            "low": -63.85250757385812,
+            "high": -6.93772653720341,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.880647992683853,
+          "ratio_ci95": {
+            "low": 0.830049001890824,
+            "high": 0.9633665394247389,
+            "degenerate": false
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 18932.340228687972,
+            "requests_per_second": 0.005281967194339297,
+            "committed_tokens_per_second": 28.661116029267777,
+            "peak_allocated_bytes": 28127532544,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 11999593203826688
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 17996.591243643314,
+            "requests_per_second": 0.0055566078401275915,
+            "committed_tokens_per_second": 29.839817592661184,
+            "peak_allocated_bytes": 28719487488,
+            "peak_reserved_bytes": 41737519104,
+            "estimated_dense_matmul_flops": 11707537491361792
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 19845.127695087343,
+            "requests_per_second": 0.005039020233906329,
+            "committed_tokens_per_second": 28.83145973112781,
+            "peak_allocated_bytes": 28872305664,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 12640933906350080
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 56774.05916741863,
+        "single_gpu_equivalent_requests_per_second": 0.005284103416233506,
+        "amortized_seconds_per_request": 189.24686389139544,
+        "per_gpu": {
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 38777.467923775315,
+            "requests_per_second": 0.00515763433530882
+          },
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 17996.591243643314,
+            "requests_per_second": 0.0055566078401275915
+          }
+        },
+        "queue_range_seconds": [
+          17996.591243643314,
+          19845.127695087343
+        ],
+        "model_dense_matmul_flops_estimate": 36348064601538560,
+        "truncation_rate": 0.006666666666666667,
+        "branches": 16698,
+        "committed_tokens": 1651801,
+        "actual_processed_positions": 1852486,
+        "both_correct_pairs": 287,
+        "both_correct_mean_token_difference": -5.142857142857143
+      },
+      "C": {
+        "accuracy": {
+          "mean": 0.9733333333333333,
+          "ci95": {
+            "low": 0.9433333333333332,
+            "high": 0.9933333333333334,
+            "degenerate": false
+          },
+          "difference_vs_G": -5.551115123125783e-19,
+          "difference_ci95": {
+            "low": -0.016666666666666607,
+            "high": 0.01666666666666672,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9999999999999999,
+          "ratio_ci95": {
+            "low": 0.9831649831649832,
+            "high": 1.0173611111111112,
+            "degenerate": false
+          }
+        },
+        "length": {
+          "mean": 5626.08,
+          "ci95": {
+            "low": 4773.397666666667,
+            "high": 6563.652749999999,
+            "degenerate": false
+          },
+          "difference_vs_G": 211.31999999999996,
+          "difference_ci95": {
+            "low": -198.1848333333325,
+            "high": 651.6284999999995,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.0390266604614058,
+          "ratio_ci95": {
+            "low": 0.964593891041441,
+            "high": 1.1201794994393093,
+            "degenerate": false
+          }
+        },
+        "isolated_latency": {
+          "mean": 310.20719656577955,
+          "ci95": {
+            "low": 183.18679364862388,
+            "high": 459.77958427094234,
+            "degenerate": false
+          },
+          "difference_vs_G": 40.67305282571665,
+          "difference_ci95": {
+            "low": -29.30505334374489,
+            "high": 127.9332841677575,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.1509013005229551,
+          "ratio_ci95": {
+            "low": 0.8997005698846022,
+            "high": 1.4806607136954903,
+            "degenerate": false
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 19523.460190404207,
+            "requests_per_second": 0.00512204286662003,
+            "committed_tokens_per_second": 29.00664095795589,
+            "peak_allocated_bytes": 29141537792,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 12434179296591872
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 18480.073146246374,
+            "requests_per_second": 0.005411233992886643,
+            "committed_tokens_per_second": 30.006374737355014,
+            "peak_allocated_bytes": 28057184256,
+            "peak_reserved_bytes": 41737519104,
+            "estimated_dense_matmul_flops": 12015405638877184
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 19650.166447415948,
+            "requests_per_second": 0.005089015417126417,
+            "committed_tokens_per_second": 28.85441207418176,
+            "peak_allocated_bytes": 27881567744,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 12583292437594112
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 57653.69978406653,
+        "single_gpu_equivalent_requests_per_second": 0.005203482189757223,
+        "amortized_seconds_per_request": 192.17899928022177,
+        "per_gpu": {
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 39173.626637820154,
+            "requests_per_second": 0.005105475728583938
+          },
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 18480.073146246374,
+            "requests_per_second": 0.005411233992886643
+          }
+        },
+        "queue_range_seconds": [
+          18480.073146246374,
+          19650.166447415948
+        ],
+        "model_dense_matmul_flops_estimate": 37032877373063168,
+        "truncation_rate": 0.0,
+        "branches": 17290,
+        "committed_tokens": 1687824,
+        "actual_processed_positions": 1894429,
+        "both_correct_pairs": 289,
+        "both_correct_mean_token_difference": 175.81314878892732
+      },
+      "R": {
+        "accuracy": {
+          "mean": 0.97,
+          "ci95": {
+            "low": 0.94,
+            "high": 0.9933333333333334,
+            "degenerate": false
+          },
+          "difference_vs_G": -0.0033333333333333335,
+          "difference_ci95": {
+            "low": -0.01333333333333342,
+            "high": 0.006666666666666821,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9965753424657533,
+          "ratio_ci95": {
+            "low": 0.9859649122807017,
+            "high": 1.007067137809187,
+            "degenerate": false
+          }
+        },
+        "length": {
+          "mean": 5686.763333333333,
+          "ci95": {
+            "low": 4814.685166666667,
+            "high": 6672.983916666666,
+            "degenerate": false
+          },
+          "difference_vs_G": 272.0033333333333,
+          "difference_ci95": {
+            "low": -6.905583333333874,
+            "high": 606.0979166666673,
+            "degenerate": false
+          },
+          "ratio_vs_G": 1.0502336822561544,
+          "ratio_ci95": {
+            "low": 0.9986444589290886,
+            "high": 1.1095148941962727,
+            "degenerate": false
+          }
+        },
+        "isolated_latency": {
+          "mean": 266.0827896703655,
+          "ci95": {
+            "low": 174.3790892746889,
+            "high": 367.8052179080978,
+            "degenerate": false
+          },
+          "difference_vs_G": -3.4513540696973566,
+          "difference_ci95": {
+            "low": -43.21175439071675,
+            "high": 27.51957890060888,
+            "degenerate": false
+          },
+          "ratio_vs_G": 0.9871951136809374,
+          "ratio_ci95": {
+            "low": 0.8755406684203252,
+            "high": 1.1193719205835129,
+            "degenerate": false
+          }
+        },
+        "queue_observations": [
+          {
+            "seed": 0,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 21377.583064764738,
+            "requests_per_second": 0.004677797284054221,
+            "committed_tokens_per_second": 26.954777733959958,
+            "peak_allocated_bytes": 31327612928,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 15639158525722624
+          },
+          {
+            "seed": 1,
+            "gpu_slot": 0,
+            "gpu_uuid": "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d",
+            "queue_seconds": 19270.906905435026,
+            "requests_per_second": 0.005189169378001444,
+            "committed_tokens_per_second": 28.60944753173536,
+            "peak_allocated_bytes": 33038383104,
+            "peak_reserved_bytes": 41762684928,
+            "estimated_dense_matmul_flops": 14549679588704256
+          },
+          {
+            "seed": 2,
+            "gpu_slot": 1,
+            "gpu_uuid": "0377cf9e-76e0-8561-6063-54d7dd5360e4",
+            "queue_seconds": 20879.21656158194,
+            "requests_per_second": 0.004789451735655707,
+            "committed_tokens_per_second": 27.705589349764924,
+            "peak_allocated_bytes": 32155234816,
+            "peak_reserved_bytes": 41764782080,
+            "estimated_dense_matmul_flops": 15374302323474432
+          }
+        ],
+        "cumulative_single_gpu_queue_seconds": 61527.7065317817,
+        "single_gpu_equivalent_requests_per_second": 0.004875852147114197,
+        "amortized_seconds_per_request": 205.09235510593902,
+        "per_gpu": {
+          "0377cf9e-76e0-8561-6063-54d7dd5360e4": {
+            "queues": 2,
+            "requests": 200,
+            "queue_seconds": 42256.79962634668,
+            "requests_per_second": 0.004732966097018433
+          },
+          "e6fac7d3-df63-90a2-dc1c-0cd0b64b8e1d": {
+            "queues": 1,
+            "requests": 100,
+            "queue_seconds": 19270.906905435026,
+            "requests_per_second": 0.005189169378001444
+          }
+        },
+        "queue_range_seconds": [
+          19270.906905435026,
+          21377.583064764738
+        ],
+        "model_dense_matmul_flops_estimate": 45563140437901312,
+        "truncation_rate": 0.0033333333333333335,
+        "branches": 17677,
+        "committed_tokens": 1706029,
+        "actual_processed_positions": 2340743,
+        "both_correct_pairs": 289,
+        "both_correct_mean_token_difference": 187.560553633218
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "user_confirmed_exploratory_analysis",
+  "confirmed_scope": "All 22012 main R branch events; 25 from top decile and 25 uniform-all per dataset; 100 sample slots.",
+  "created_utc": "2026-11-27T20:51:16.726840+00:00",
+  "seed": 20261127,
+  "sampling": "Within each dataset, rank all events by selected score descending with event_id tie-break; take ceil(0.1*N) as top decile. Sample 25 without replacement from this pool, then independently sample 25 without replacement from all events. Cross-stratum overlaps are allowed and identified after review.",
+  "inference_population": "Event-weighted existing main R trajectories, not equal-weight questions or independent events.",
+  "blinding": "Hide selected score, score stratum, event identity, reference answer and final outcome. Show dataset, problem, preceding context, 3 candidate+own-continuation blocks, selected index and same selected continuation attached to each root.",
+  "prior_knowledge": "The assistant already knows aggregate experiment results; this is not independent human blinded annotation.",
+  "labels": {
+    "lexical": "Word/subword completion or spelling/lexical selection primarily explains incompatibility; no demonstrated mathematical route change.",
+    "syntactic_expression": "Grammar, punctuation, discourse/formatting, or alternative phrasing of the same apparent step.",
+    "mathematical_content": "Different numbers, expressions, local operations or mathematical facts, without clear evidence of a different multi-step strategy.",
+    "reasoning_direction": "Explicit distinct approach, strategy or next substantive subgoal supported by the available prefix and short branches.",
+    "uncertain": "Available short context does not support a defensible predominant label."
+  },
+  "annotation": "One primary visible-difference label, optional secondary labels, confidence and concrete textual rationale. Labels are model-assisted judgments, not human ground truth or numerical attribution of log probability.",
+  "limits": "Only summed 5-token cross-likelihoods are stored; no tokenwise attribution and no full unchosen continuations. No causal estimate of branch choice on final length. No new generation or model scoring."
+}

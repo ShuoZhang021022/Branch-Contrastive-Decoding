@@ -1,0 +1,19 @@
+{
+  "code_fingerprint": "8775eea021f424e00525460a23bea01a75dedd2523dd5178b20751375d38a84e",
+  "checking_configuration": {
+    "approved_by_user": true,
+    "extract": "last_complete_box_after_closing_think",
+    "gsm8k": "exact_rational_numeric_equivalence",
+    "math500": "math-verify==0.8.0",
+    "float_rounding": 6,
+    "numeric_precision": 15,
+    "strict": true,
+    "allow_set_relation_comp": false,
+    "timeout_seconds": 5,
+    "missing_or_parse_failure": "incorrect",
+    "runtime_error": "halt_evaluation"
+  },
+  "math_verify_version": "0.8.0",
+  "numpy_version": "2.2.6",
+  "formal_noninferiority_test": false
+}

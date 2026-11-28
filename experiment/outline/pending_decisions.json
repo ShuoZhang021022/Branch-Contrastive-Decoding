@@ -1,0 +1,624 @@
+{
+  "status": "nine_core_items_confirmed_protocol_only_not_experiment_runner_config",
+  "confirmed": {
+    "trigger": "high_next_token_entropy",
+    "rollout_length_after_candidate": 5,
+    "score": "min_pairwise_log_likelihood_ratio_against_all_other_candidates",
+    "selection": "argmax_over_paired_candidate_and_own_rollout",
+    "commit": "candidate_and_entire_selected_rollout",
+    "judge_during_decoding": false,
+    "include_probe_and_cross_score_cost": true,
+    "initial_experiment_task_and_data": {
+      "task": "mathematical_reasoning",
+      "benchmarks": [
+        "GSM8K",
+        "MATH-500"
+      ],
+      "development_and_final_test_separate": true,
+      "final_test_used_for_tuning": false,
+      "exact_development_split_and_sample_size": [
+        {
+          "dataset": "GSM8K",
+          "split": "train",
+          "questions": 100
+        },
+        {
+          "dataset": "original_MATH",
+          "split": "train",
+          "questions": 100
+        }
+      ],
+      "confirmation": "User answered yes to item 1 of 9."
+    },
+    "ordinary_implementation_details": "Assistant may decide and record; research-critical decisions remain subject to this confirmation flow.",
+    "hardware": {
+      "gpu_model": "NVIDIA A100",
+      "gpu_memory_gb": 40,
+      "gpu_count": 2,
+      "allocation": "full_gpu_not_mig_partition",
+      "exact_variant_and_host": "Record when provisioned.",
+      "confirmation": "User explicitly approved two full A100 40GB GPUs in the same instance, each with one independent complete model replica. Model, decoding, samples, concurrency candidates and evaluation rules remain unchanged.",
+      "model_replicas": 2,
+      "model_replicas_per_gpu": 1,
+      "gpus_per_replica": 1,
+      "tensor_parallel_size": 1,
+      "pipeline_parallel_size": 1,
+      "same_instance": true
+    },
+    "primary_model": {
+      "model_id": "Qwen/Qwen3-8B",
+      "enable_thinking": true,
+      "precision": "bfloat16",
+      "quantization": false,
+      "revision": null,
+      "revision_recording_policy": "Pin and record the exact model/tokenizer revision before any experiment.",
+      "source": "https://huggingface.co/Qwen/Qwen3-8B",
+      "confirmation": "User accepted the proposed primary model, thinking mode, BF16 precision and no quantization in item 2 of 9."
+    },
+    "generation_and_scoring": {
+      "base_decoding": "sampling",
+      "rollout_decoding": "sampling",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 8,
+      "min_p": 0.0,
+      "additional_repetition_penalties": false,
+      "rollouts_per_candidate": 1,
+      "probability_distribution_for_scoring": "original_full_vocabulary_model_distribution_before_temperature_or_truncation",
+      "shared_generation_parameters_across_comparison_groups": true,
+      "sampling_top_k_is_branch_candidate_count": false,
+      "repeat_count": 3,
+      "seed_values": {
+        "development": 314159,
+        "test": [
+          0,
+          1,
+          2
+        ]
+      },
+      "source": "https://huggingface.co/Qwen/Qwen3-8B",
+      "sampling_note": "Confirmed sampling parameters at item 3, with user-adjusted top_k=8. Item 7 confirms one development and three test complete generations per question per method; one short rollout per candidate per branch event.",
+      "confirmation": "User answered yes and annotated top_k=20 with change to 8 (annotation 0870aedb-dbda-48f6-87f8-f2231c5c0ea6).",
+      "repeat_count_scope": "Formal test complete generations per question per method; development uses one."
+    },
+    "branch_candidates": {
+      "count": 3,
+      "selection": "highest_original_full_vocabulary_next_token_probabilities",
+      "scope": "primary_experiment",
+      "sampling_top_k_is_candidate_count": false,
+      "eos_handling": "If top 3 includes a terminal EOS token, take one ordinary sampling step instead of branching.",
+      "confirmation": "User accepted top 3 tokens ranked by original model next-token probability at item 4 of 9."
+    },
+    "entropy_trigger": {
+      "entropy": "Shannon entropy with natural logarithm",
+      "probability_distribution": "original_full_vocabulary_model_distribution_before_temperature_or_truncation",
+      "calibration_policy": "Collect token-position entropies from baseline sampling on independent development data; pool positions and take the 99th percentile.",
+      "calibration_quantile": 0.99,
+      "calibration_data_composition_and_size": [
+        {
+          "dataset": "GSM8K",
+          "split": "train",
+          "questions": 100
+        },
+        {
+          "dataset": "original_MATH",
+          "split": "train",
+          "questions": 100
+        }
+      ],
+      "threshold_scope": "one common threshold for the primary model across the main benchmark suite and all lookahead comparison groups",
+      "trigger_comparison": "entropy > frozen_threshold",
+      "decision_positions": "Only current committed-prefix boundaries; no additional branching within an accepted block.",
+      "freeze_before_final_test": true,
+      "threshold_value_nats": null,
+      "enforce_fixed_test_trigger_rate": false,
+      "note": "The 1 percent upper tail describes calibration data only, not a guarantee about actual test-time event rates.",
+      "confirmation": "User accepted original full-vocabulary entropy with a common development-set 99th-percentile threshold frozen before testing at item 5 of 9.",
+      "eligibility_guards_reference": "confirmed.termination_and_boundaries"
+    },
+    "termination_and_boundaries": {
+      "max_committed_output_tokens": 32768,
+      "output_limit_includes": "All committed thinking, final-answer and generated special tokens; discarded probes do not consume this output limit but their compute is accounted for.",
+      "terminal_tokens": "Use the pinned model generation configuration EOS token IDs.",
+      "end_of_thinking_is_end_of_generation": false,
+      "rollout_encounters_eos": "Stop that rollout immediately, include EOS in its actual-length log-likelihood, and never generate tokens after EOS.",
+      "score_for_variable_length_rollouts": "Original summed log-likelihood-ratio score; no length normalization.",
+      "selected_rollout_contains_eos": "Commit the selected candidate and complete actual rollout, then end the request.",
+      "unselected_rollout_contains_eos": "Discard that rollout without ending the active request.",
+      "top3_candidates_include_eos": "Do not branch at this position; take one step of the confirmed base sampling policy with EOS still eligible, then reevaluate if generation continues.",
+      "remaining_output_budget_below_6": "Do not branch; use the confirmed base sampling policy until EOS or the output limit.",
+      "output_limit_reached": "Record truncation; no automatic forced answer or continuation.",
+      "shared_boundary_policy_across_lookahead_groups": true,
+      "change_note": "User explicitly approved the EOS-in-candidates and insufficient-output-budget eligibility exceptions at item 6.",
+      "source_for_suggested_output_limit": "https://huggingface.co/Qwen/Qwen3-8B#best-practices",
+      "confirmation": "User answered yes to all proposed termination and boundary rules at item 6 of 9."
+    },
+    "rollout_length_semantics": "Horizon of 5 tokens after the candidate; stop early at EOS under confirmed item 6.",
+    "experiment_design": {
+      "groups": [
+        {
+          "id": "G",
+          "name": "ordinary_sampling",
+          "branching": false,
+          "cross_scoring": false
+        },
+        {
+          "id": "J",
+          "name": "joint_probability_lookahead",
+          "score": "log P(a_i|s) + ell_ii",
+          "commit": "a_i + z_i",
+          "cross_scoring": false
+        },
+        {
+          "id": "C",
+          "name": "conditional_probability_lookahead",
+          "score": "ell_ii",
+          "commit": "a_i + z_i",
+          "cross_scoring": false
+        },
+        {
+          "id": "R",
+          "name": "maximin_pairwise_likelihood_ratio",
+          "score": "ell_ii - max_{j != i} ell_ji",
+          "commit": "a_i + z_i",
+          "cross_scoring": true
+        }
+      ],
+      "development": {
+        "sources": [
+          {
+            "dataset": "GSM8K",
+            "split": "train",
+            "questions": 100
+          },
+          {
+            "dataset": "original_MATH",
+            "split": "train",
+            "questions": 100
+          }
+        ],
+        "selection": "Uniform random sampling without replacement from training examples disjoint from the final test set; freeze and record IDs and seed before calibration.",
+        "baseline_generations_per_question_for_entropy_calibration": 1,
+        "entropy_pooling": "All generated token-position entropies pooled, as accepted in item 5.",
+        "roles": [
+          "implementation_verification",
+          "entropy_threshold_calibration",
+          "cost_profiling"
+        ],
+        "final_accuracy_claims_based_on_development": false,
+        "complete_generations_per_question_per_method": 1,
+        "complete_generations_all_groups": 800,
+        "execution_order": "Run base development at per-GPU concurrency 1 on whole queues. Pool exactly 200 G outputs across replicas for one tau, then J/C/R (800 total). After tau freezes, run the 640-trajectory sweep; choose one common per-GPU concurrency from single-GPU queue-time sums.",
+        "timing_note": "The baseline calibration pass collects entropy and is not the uncontaminated baseline latency measurement; formal test timing excludes unnecessary entropy work in G."
+      },
+      "test": {
+        "GSM8K": {
+          "split": "test",
+          "questions": 100,
+          "full_split": false,
+          "source_split_questions": 1319,
+          "selection": "Uniform random sampling without replacement; fixed before outputs are inspected; same IDs for all methods and repetitions.",
+          "sample_seed": 44,
+          "selected_question_ids": null
+        },
+        "MATH-500": {
+          "split": "test",
+          "questions": 100,
+          "full_split": false,
+          "source_split_questions": 500,
+          "selection": "Uniform random sampling without replacement; fixed before outputs are inspected; same IDs for all methods and repetitions.",
+          "sample_seed": 44,
+          "selected_question_ids": null
+        }
+      },
+      "shared_across_all_groups": [
+        "test_questions",
+        "prompt_and_model_template",
+        "sampling_parameters",
+        "output_cap_and_termination_semantics"
+      ],
+      "shared_across_lookahead_groups": [
+        "top_3_candidates",
+        "L_5_horizon",
+        "frozen_entropy_threshold",
+        "boundary_guards",
+        "full_block_commit"
+      ],
+      "baseline_entropy_computation_during_timing": false,
+      "require_unused_cross_scoring_for_J_or_C": false,
+      "freeze_before_final_test": true,
+      "stages": [
+        "base_development_at_concurrency_1_and_entropy_calibration",
+        "development_concurrency_sweep_1_2_4_8",
+        "freeze_common_concurrency_and_all_settings",
+        "main_test_parallel_generation",
+        "isolated_test_subset_latency_measurement",
+        "paired_effects_batch_throughput_and_research_budget_analysis"
+      ],
+      "extra_fixed_prefix_model_rollouts_in_initial_scope": false,
+      "test_repetitions": 3,
+      "data_sources": [
+        "https://huggingface.co/datasets/openai/gsm8k",
+        "https://github.com/hendrycks/math",
+        "https://huggingface.co/datasets/HuggingFaceH4/MATH-500"
+      ],
+      "test_repetition_aggregation": "Evaluate every complete generation separately, then average; no best-of-N selection or majority voting.",
+      "test_complete_generations_all_groups": 2400,
+      "planned_complete_generations_development_and_test": 3200,
+      "short_rollouts_per_branch_event": 3,
+      "cross_scoring_counts_as_new_rollout": false,
+      "confirmation": "User accepted four groups, one development generation and three test generations per question per method; subsequently requested 100 test questions per dataset (annotation b745a750-45af-471c-aead-d487dda6c6bd).",
+      "planned_distinct_questions_development_and_test": 400,
+      "planned_complete_generations_development_and_test_scope": "Base development plus main test only; excludes 640 sweep and 480 isolated-latency trajectories.",
+      "planned_complete_generations_including_timing": 4320,
+      "additional_timing_complete_generations": 1120,
+      "budget_breakdown": {
+        "base_development": 800,
+        "concurrency_sweep": 640,
+        "main_test": 2400,
+        "isolated_latency": 480,
+        "scheduled_total": 4320
+      },
+      "test_execution": "Distribute 24 whole 100-request main-test queues across two independent GPUs without splitting or duplication; common per-GPU concurrency. Same dataset/repetition comparison block stays on one GPU; log GPU identity."
+    },
+    "accuracy_and_redundancy_evaluation": {
+      "primary_comparison": "R versus ordinary-sampling G; J and C comparisons provide attribution.",
+      "accuracy": "Grade final answers by numeric or symbolic equivalence to references; no judge participates in decoding.",
+      "accuracy_aggregation": "Each dataset: equal weight over the 100 main-test questions and three primary generations; exclude sweep and isolated-latency outputs.",
+      "no_valid_final_answer_or_unparseable_answer": "Count as incorrect; do not silently exclude.",
+      "output_cap_truncation": "Grade any valid complete final answer with the same checker; otherwise incorrect. Always report truncation separately.",
+      "technical_failures": "Record separately and resolve before declaring a completed evaluation; no silent omission of questions.",
+      "inference_unit": "Paired question, preserving the three repeated generations within each question.",
+      "dataset_scope": "Report each selected 100-question test subset separately; do not label as full-benchmark evaluation; no binary joint noninferiority verdict.",
+      "insufficient_precision": "Show uncertainty explicitly; an interval crossing zero is not proof of equality or no loss.",
+      "length_primary": "Mean total committed output tokens over all test outputs, including thinking and final answer.",
+      "length_secondary": "Paired length differences when both methods answer correctly; not a replacement for all-question results.",
+      "redundancy_audit": {
+        "mode": "Offline human review with method identities hidden; no influence on generation.",
+        "comparison": "R versus G",
+        "paired_questions_per_dataset": 50,
+        "total_output_pairs": 100,
+        "selection": "Randomly select 50 questions from each frozen 100-question test subset, independent of outcomes, with one preselected paired test repetition per question.",
+        "categories": [
+          "repeated derivation or conclusions without new information",
+          "generic transitions without task progress",
+          "useful derivation",
+          "useful checking or correction"
+        ],
+        "caution": "Shorter outputs alone demonstrate compactness, not reduced semantic redundancy.",
+        "saved_plan": "redundancy_review_plan.txt",
+        "execution_status": "plan_saved_not_executed"
+      },
+      "analysis_approach": "Effect estimation and visualization with confidence intervals; no prespecified accuracy-loss pass/fail margin.",
+      "formal_noninferiority_test": false,
+      "confidence_level": 0.95,
+      "confidence_interval_sidedness": "two_sided_for_effect_visualization",
+      "planned_plots": [
+        "main accuracy and paired differences with 95 percent CIs",
+        "main output length and paired changes with 95 percent CIs",
+        "main accuracy versus cumulative single-GPU queue time and model FLOPs, with three whole-queue run observations",
+        "isolated subset paired latency and 95 percent CIs separately"
+      ],
+      "confirmation": "User explicitly removed the fixed -1 percentage-point noninferiority criterion (annotation 0b7e8f16-27d7-48f1-8f7c-72e3e46147b9) and asked to preserve the 100-pair blinded manual review (annotation 3048327f-adb6-475f-af2d-5a1c97d78747)."
+    },
+    "cost_measurement": {
+      "primary_views": [
+        "single_gpu_queue_wall_time_and_throughput",
+        "single_request_isolated_latency",
+        "total_model_forward_flops_estimate"
+      ],
+      "secondary_views": [
+        "peak_gpu_memory",
+        "actual_processed_input_positions",
+        "committed_output_tokens",
+        "branch_event_counts",
+        "component_timings",
+        "dual_gpu_experiment_makespan",
+        "cumulative_queue_gpu_hours",
+        "rented_gpu_hours"
+      ],
+      "resource_condition": "Two full NVIDIA A100 40GB GPUs in the same instance, one complete independent model replica per GPU, TP=1 and PP=1. Assign whole queues to one GPU each. A common per-GPU concurrency cap applies to both replicas and all methods; isolated latency is concurrency 1 per GPU.",
+      "timing_scope": "Time each whole queue on its assigned GPU only, with that GPU synchronized at boundaries; include input processing, prefill, generation, entropy, all probes/scores, cache and scheduling. Independently measure isolated requests; separately record dual-GPU wall-clock completion.",
+      "excluded_from_per_request_decoding_time": [
+        "per-replica model loading and warmup",
+        "offline answer checking",
+        "offline human review"
+      ],
+      "research_budget_ledger": "Base development 800 + concurrency sweep 640 + main test 2400 + isolated latency 480 = 4320 scheduled complete trajectories. Extra warmup, profiling, long-context diagnostics and every actual failed/repeated attempt are additional recorded costs. Sum actual model work and complete-queue GPU-seconds across both GPUs; separately record calendar makespan and each GPU rental interval, both model loads/warmups and idle time.",
+      "reuse_policy": [
+        "share committed-prefix KV within a request",
+        "reuse candidate-root caches and first-future-token logits",
+        "reuse diagonal likelihoods from rollout",
+        "reuse the winning trajectory cache"
+      ],
+      "cross_request_cache_reuse": false,
+      "cross_score_batch_size": "Choose and freeze a memory-safe intra-request microbatch rule during development; apply it in main and isolated runs and record actual shapes. Outer concurrency is selected separately.",
+      "score_or_sample_changes_for_efficiency": false,
+      "baseline_fairness": "No competing method/queue on the same GPU. Across GPUs independent queues may overlap. Pre-register GPU assignments; keep all four methods for a dataset/repetition comparison block on one GPU, distribute blocks between GPUs, and report per-GPU results. Same model/backend/precision and per-GPU concurrency; G has no unused entropy, J/C no cross-scoring.",
+      "analysis": "Preserve per-GPU complete-queue time and throughput, per-request GPU-exclusive latency and actual model FLOPs. Combined single-GPU-equivalent throughput is 300 divided by summed single-GPU queue durations, not dual-GPU elapsed time. Report GPU ID and per-GPU results; report overall two-GPU wall time and GPU-hours separately.",
+      "interpretation": "Replicas execute disjoint complete queues; total 4320 trajectories is not doubled. Overlapping wall time is not cumulative GPU resource time. Two GPUs do not automatically halve FLOPs or GPU-hours.",
+      "confirmation": "User approved development concurrency 1/2/4/8, common selected main concurrency and separate isolated latency. Subsequently accepted 20 development questions per task, one generation per configuration, summed-time selection, and 20 test questions per task with three isolated repetitions: 640 + 480 additional trajectories. User subsequently approved two independent A100 80GB model replicas, whole-queue distribution and retention of single-GPU metrics. User subsequently approved replacing 80GB with 40GB per GPU in the same instance, with model and decoding unchanged.",
+      "concurrency_sweep": {
+        "candidate_concurrency_caps": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "questions_per_dataset": 20,
+        "question_source": "Frozen existing development sets; same subset across methods and concurrency settings.",
+        "sample_seed": 45,
+        "complete_generations_per_question_method_configuration": 1,
+        "generation_seed": 314159,
+        "complete_generations": 640,
+        "selected_concurrency": null,
+        "selection_rule": "Minimize sum of measured single-GPU complete-queue durations over all methods and development datasets; do not optimize the overlapping dual-GPU makespan. Same selected per-GPU cap on both replicas; exact ties choose smaller.",
+        "feasibility": "All scheduled requests complete; no OOM, technical/numerical failures, or method-consistency failures. Record failed attempts; no altered generation policy or silent retries.",
+        "empty_feasible_set": "Stop and resolve implementation; do not start formal testing.",
+        "reuse_entropy_calibration_timing_as_clean_baseline": false,
+        "recalibrate_entropy_or_select_by_accuracy": false,
+        "configuration_frozen_before_test": true,
+        "concurrency_scope": "per_gpu",
+        "gpu_assignment": "For each development dataset, keep all four methods and concurrency candidates on a fixed preassigned GPU; no duplicated sweep cells. Record assignment before timing; validate chosen schedule on both GPUs."
+      },
+      "isolated_latency": {
+        "concurrency": 1,
+        "questions_per_dataset": 20,
+        "question_source": "Random subset of the already selected 100 test questions per dataset, selected before outputs are inspected.",
+        "sample_seed": 46,
+        "repetitions_per_question_method": 3,
+        "generation_seeds": [
+          0,
+          1,
+          2
+        ],
+        "complete_generations": 480,
+        "execution": "Regenerate complete requests with actual branching, not teacher-forced replay. The assigned GPU has one active request; the other GPU may independently measure another. No competing queue/request on the same GPU; same frozen intra-request microbatch rules.",
+        "include_in_primary_accuracy_or_manual_review": false,
+        "confidence_interval": "Paired question-level bootstrap preserving all three isolated repetitions; two-sided 95 percent.",
+        "concurrency_scope": "per_gpu"
+      },
+      "main_workload_queues": {
+        "requests_per_queue": 100,
+        "queue_unit": "one dataset, one method, one generation seed",
+        "runs_per_dataset_method": 3,
+        "total_queues": 24,
+        "throughput": "Each queue: 100/W_mdr. Combined single-GPU-equivalent: 300/sum_r W_mdr; sum is cumulative single-GPU queue-seconds, not two-GPU calendar time. Also show per-GPU results.",
+        "queue_time_uncertainty": "Show all three observations and range; not a 95 percent CI based on dependent request timings.",
+        "different_methods_same_gpu_simultaneously": false,
+        "different_queues_across_gpus_simultaneously": true,
+        "whole_queue_gpu_count": 1,
+        "split_queue_across_gpus": false,
+        "duplicate_queue_across_gpus": false,
+        "migrate_inflight_queue": false
+      },
+      "random_streams": "Independent per-request logical streams keyed by question ID, method and repetition; branch stream additionally by fork and candidate index. Reuse logical streams across concurrency settings; never key by completion order. GPU identity and replica assignment are not seed inputs.",
+      "dual_gpu_execution": {
+        "gpu_count": 2,
+        "models_per_gpu": 1,
+        "whole_queue_assignment": true,
+        "one_active_queue_per_gpu": true,
+        "gpu_assignment_manifest": null,
+        "global_entropy_threshold_count": 1,
+        "global_selected_concurrency_count": 1,
+        "calibration_barrier": "Wait for all and only the 200 baseline calibration trajectories, pool once across workers, freeze one tau before J/C/R.",
+        "selection_barrier": "Finish the approved 640-trajectory sweep and applicable diagnostics before freezing one common per-GPU concurrency.",
+        "main_and_latency_pairing": "Same dataset and repetition: all four method queues on the same GPU; distribute comparison blocks across GPUs before observing test outcomes.",
+        "rng_depends_on_gpu_id": false,
+        "cross_gpu_kv_sharing": false,
+        "frozen_host_resource_assignment": true,
+        "queue_counts": {
+          "base_development": 8,
+          "concurrency_sweep": 32,
+          "main_test": 24,
+          "isolated_latency": 24
+        },
+        "budget_doubled": false,
+        "same_instance": true
+      }
+    }
+  },
+  "illustrations_only": {
+    "candidate_counts_in_cost_tables": [
+      2,
+      3,
+      4
+    ],
+    "example_event_rate_per_output_token": 0.01,
+    "reference_schedule": "reuse_s_and_s_a_j_caches_and_first_suffix_logits; no_additional_suffix_prefix_dedup; finalize_winner_only",
+    "note": "K=3 and L=5 are confirmed. K=2/K=4 curves and all numerical event-rate scenarios are analytical illustrations, not extra approved experimental groups or enforced test trigger rates."
+  },
+  "proposals_not_yet_confirmed": {},
+  "confirmation_flow": {
+    "total_items": 9,
+    "confirmed_items": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "current_item": null,
+    "items": [
+      {
+        "index": 1,
+        "topic": "主实验任务与数据",
+        "status": "confirmed"
+      },
+      {
+        "index": 2,
+        "topic": "模型与计算资源",
+        "status": "confirmed"
+      },
+      {
+        "index": 3,
+        "topic": "基础解码与 rollout 策略",
+        "status": "confirmed"
+      },
+      {
+        "index": 4,
+        "topic": "候选 token 集合",
+        "status": "confirmed"
+      },
+      {
+        "index": 5,
+        "topic": "高熵触发规则",
+        "status": "confirmed"
+      },
+      {
+        "index": 6,
+        "topic": "终止与长度边界",
+        "status": "confirmed"
+      },
+      {
+        "index": 7,
+        "topic": "对照组与实验流程",
+        "status": "confirmed"
+      },
+      {
+        "index": 8,
+        "topic": "正确率与冗余评估标准",
+        "status": "confirmed_with_user_revisions"
+      },
+      {
+        "index": 9,
+        "topic": "成本度量与效率判据",
+        "status": "confirmed"
+      }
+    ],
+    "document_sync": "Two-independent-GPU revision preserves all 4320 scheduled trajectories and per-GPU evaluation metrics. See verification/document_qa.json for artifact verification.",
+    "completed": true
+  },
+  "formal_experiments_run": false,
+  "assistant_selected_implementation_details": {
+    "authorization": "User delegated non-core implementation choices; these do not change the nine confirmed research decisions.",
+    "development_sample_seed": 42,
+    "development_generation_seed": 314159,
+    "test_generation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "manual_review_sample_seed": 43,
+    "manual_review_test_repetition_index": 0,
+    "confidence_interval": {
+      "method": "Paired question-level percentile bootstrap, preserving all three test repetitions and all compared methods together.",
+      "replicates": 10000,
+      "seed": 271828,
+      "central_percentiles": [
+        2.5,
+        97.5
+      ],
+      "degenerate_case": "Flag a degenerate bootstrap distribution; do not portray a zero-width interval as proof of equality or absence of uncertainty.",
+      "purpose": "Descriptive effect estimation; no formal noninferiority or pass/fail gate."
+    },
+    "exact_score_ties": "First candidate in original-probability-descending order; probability ties use token ID ascending. No epsilon tie band.",
+    "numerical_or_infrastructure_failure": "Halt and record the affected evaluation; do not replace with ordinary decoding, silently omit questions, or automatically retry. Resolve and log any necessary reruns before declaring complete results.",
+    "additional_future_prefix_deduplication": false,
+    "quantile_estimation": "Empirical 99th percentile with linear interpolation; pool token positions across the approved calibration set.",
+    "test_sample_seed": 44,
+    "test_sampling_policy": "Uniform random sampling without replacement within each dataset; fixed IDs shared by all methods/repetitions; no outcome-based selection. Disclosed ordinary implementation choice under user delegation.",
+    "concurrency_sweep_sample_seed": 45,
+    "isolated_latency_sample_seed": 46,
+    "concurrency_exact_tie_break": "Smaller concurrency cap."
+  },
+  "implementation_items_to_freeze_before_test": {
+    "model_and_tokenizer_exact_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dataset_versions_and_development_question_ids": {
+      "versions": {
+        "gsm8k": {
+          "repo_id": "openai/gsm8k",
+          "revision": "740312add88f781978c0658806c59bc2815b9866"
+        },
+        "math_train": {
+          "repo_id": "EleutherAI/hendrycks_math",
+          "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3"
+        },
+        "math500": {
+          "repo_id": "HuggingFaceH4/MATH-500",
+          "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+        }
+      },
+      "manifest": "../code/prepared/v1/data.json"
+    },
+    "measured_entropy_threshold_nats": null,
+    "gpu_variant_host_driver_backend_and_library_versions": null,
+    "memory_feasible_cross_scoring_batch_schedule": null,
+    "answer_parser_equivalence_checker_version_and_limits": {
+      "approved_by_user": true,
+      "extract": "last_complete_box_after_closing_think",
+      "gsm8k": "exact_rational_numeric_equivalence",
+      "math500": "math-verify==0.8.0",
+      "float_rounding": 6,
+      "numeric_precision": 15,
+      "strict": true,
+      "allow_set_relation_comp": false,
+      "timeout_seconds": 5,
+      "missing_or_parse_failure": "incorrect",
+      "runtime_error": "halt_evaluation"
+    },
+    "profiling_warmup_and_measurement_schedule": null,
+    "note": "Code and CPU tests exist; model/data revisions, question IDs and queue assignment are frozen in the linked manifests. GPU identity, empirical threshold, selected concurrency and actual A100 performance remain unmeasured. No formal benchmark generation has run.",
+    "selected_test_question_ids": "../code/prepared/v1/data.json",
+    "selected_main_concurrency": null,
+    "concurrency_sweep_and_isolated_latency_subset_ids": "../code/prepared/v1/data.json",
+    "per_request_and_branch_rng_derivation": null,
+    "gpu_uuids_variants_power_limits_and_host_worker_allocation": null,
+    "whole_queue_gpu_assignment_and_order_manifest": "../code/prepared/queue-plan.json"
+  },
+  "protocol_revisions": [
+    {
+      "date": "2026-11-21",
+      "user_annotation": "b745a750-45af-471c-aead-d487dda6c6bd",
+      "change": "Use 100 test questions from each dataset. Development size, four groups, three test repetitions and 100-pair offline review retained.",
+      "test_questions_per_dataset": 100,
+      "complete_generations": {
+        "development": 800,
+        "test": 2400,
+        "total": 3200
+      },
+      "distinct_questions": {
+        "development": 200,
+        "test": 200,
+        "total": 400
+      }
+    },
+    {
+      "date": "2026-11-21",
+      "change": "Item 9 now selects common concurrency from 1/2/4/8 on development, runs main evaluation in parallel, and measures isolated latency separately. Additional sample sizes and selection rule explicitly confirmed.",
+      "scheduled_complete_generations": 4320,
+      "additional_timing_generations": 1120,
+      "distinct_questions": 400
+    },
+    {
+      "date": "2026-11-21",
+      "change": "User approved two A100 80GB GPUs, one full replica each, executing disjoint whole task queues; preserve single-GPU throughput and isolated latency; report two-GPU makespan and GPU-hours separately.",
+      "gpu_count": 2,
+      "gpus_per_queue": 1,
+      "scheduled_complete_generations": 4320,
+      "distinct_questions": 400
+    },
+    {
+      "date": "2026-11-21",
+      "change": "User approved two A100 40GB full GPUs in the same instance instead of two A100 80GB GPUs. Each GPU still loads one full model; model/decoding and all dataset IDs, repeat counts and concurrency candidates are unchanged.",
+      "gpu_count": 2,
+      "gpu_memory_gb": 40,
+      "same_instance": true,
+      "scheduled_complete_generations": 4320,
+      "distinct_questions": 400
+    }
+  ],
+  "implementation_status": {
+    "code_implemented": true,
+    "local_cpu_model_and_synthetic_pipeline_tests_completed": true,
+    "model_and_data_revisions_and_question_ids_frozen": true,
+    "prepared_data_manifest": "../code/prepared/v1/data.json",
+    "runtime_manifest": "../code/prepared/v1/frozen.json",
+    "a100_inference_tested": false,
+    "formal_benchmark_generations": 0
+  }
+}

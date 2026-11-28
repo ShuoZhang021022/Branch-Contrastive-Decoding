@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-11-28T04:13:28.176680+00:00",
+  "publication_files_scanned": 103,
+  "credential_pattern_findings": 0,
+  "frozen_implementation_unchanged": true,
+  "regression_tests_passed": 62,
+  "publication_test_python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "scientific_regeneration": false,
+  "grading_rerun": false,
+  "original_backups_modified": false,
+  "english_result_figure_visually_checked": true,
+  "markdown_local_links_valid": true,
+  "publication_scope": "code_and_aggregate_results_only",
+  "raw_archive_published": false,
+  "per_output_records_published": false,
+  "private_original_backups_modified": false,
+  "scope_checked_utc": "2026-11-28T04:21:06.238434+00:00"
+}

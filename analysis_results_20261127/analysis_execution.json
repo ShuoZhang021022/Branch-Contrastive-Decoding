@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "graded": 2400,
+  "elapsed_seconds": 22.435885906219482,
+  "finished_utc": "2026-11-27T20:27:43.277195+00:00",
+  "source_fingerprint": "8775eea021f424e00525460a23bea01a75dedd2523dd5178b20751375d38a84e",
+  "modifications_to_frozen_code": false,
+  "generation_rerun": false,
+  "progress_wrapper": "Delegates unchanged grading calls; prints a counter every 100 successes",
+  "temporary_input_directory": "/tmp/bcd-analysis-inputs",
+  "output_directory": "analysis",
+  "extra_diagnostic_directories": [
+    "/source/bcd-project/experiment/code/runs/numerics_audit_ragged",
+    "/source/bcd-project/experiment/code/runs/numerics_audit_ragged_gpu1",
+    "/source/bcd-project/experiment/code/runs/preflight_native_gate"
+  ]
+}

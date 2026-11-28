@@ -1,0 +1,2 @@
+# Preserve exact bytes so archived implementation fingerprints remain reproducible.
+* -text

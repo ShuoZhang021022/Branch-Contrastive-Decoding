@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-11-27T20:38:00.749512+00:00",
+  "original_backup_files_reverified": 520,
+  "original_backup_files_unchanged": true,
+  "main_outputs_graded": 2400,
+  "checker_failures": 0,
+  "manual_pairs_exported": 100,
+  "manual_pairs_human_reviewed": 0,
+  "branch_decisions_validated": {
+    "by_method": {
+      "J": 21006,
+      "C": 21346,
+      "R": 22012
+    },
+    "total": 64364,
+    "formulas_match": true,
+    "argmax_choices_match": true,
+    "entire_selected_blocks_committed": true
+  },
+  "final_figures_pdf_pages": 5,
+  "final_figures_pdf_sha256": "0394f0ab30802d1ea992683c6174b6ffc17598b91740de659578c82d80f094d8",
+  "figure_QA": "All five pages rendered with Poppler and visually checked; readable labels, no clipped panels. Original analyzer plots retained; combined final PDF uses adjusted layout.",
+  "analysis_summary": "D:\\chatgpt\\work_folders\\Branch Contrastive Decoding\\analysis_results_20261127\\结果分析.txt"
+}

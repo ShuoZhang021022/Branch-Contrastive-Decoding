@@ -1,0 +1,13 @@
+{
+  "sealed_utc": "2026-11-27T21:00:40.786363+00:00",
+  "sample_slots": 100,
+  "rival_comparisons": 200,
+  "annotator": "Assistant model-assisted textual review",
+  "scores_and_groups_revealed_at_sealing": false,
+  "sha256": {
+    "review_blinded.json": "1179eabb823d16bd73b63a8f5a97ca3a0ef2d47a589d5090a12f6918843e2053",
+    "annotation_rules.txt": "988cf9c3f35fe6b364a1382a44720666be0f6b71e089a80f158c6ea260f66be1",
+    "annotations_blinded.tsv": "3d1aa9d8e4593e72dfe52e998b3a680e6a7306e31cb2eb89c3fa7c68811e43a4",
+    "annotations_frozen.json": "9bc17257045a30c5fb99c77481cfeb0c21535e86c5a1efb6dff9394bf011541d"
+  }
+}

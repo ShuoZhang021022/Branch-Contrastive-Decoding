@@ -1,0 +1,826 @@
+{
+  "scope": "Exploratory, single assistant annotator; 100 event samples with 200 rival comparisons. No new model forward calls.",
+  "primary_unit": "After sealing all 200 rival labels, each event is categorized using its strongest competitor, the actual max-denominator term in R.",
+  "annotation_seal": {
+    "sealed_utc": "2026-11-27T21:00:40.786363+00:00",
+    "sample_slots": 100,
+    "rival_comparisons": 200,
+    "annotator": "Assistant model-assisted textual review",
+    "scores_and_groups_revealed_at_sealing": false,
+    "sha256": {
+      "review_blinded.json": "1179eabb823d16bd73b63a8f5a97ca3a0ef2d47a589d5090a12f6918843e2053",
+      "annotation_rules.txt": "988cf9c3f35fe6b364a1382a44720666be0f6b71e089a80f158c6ea260f66be1",
+      "annotations_blinded.tsv": "3d1aa9d8e4593e72dfe52e998b3a680e6a7306e31cb2eb89c3fa7c68811e43a4",
+      "annotations_frozen.json": "9bc17257045a30c5fb99c77481cfeb0c21535e86c5a1efb6dff9394bf011541d"
+    }
+  },
+  "full_population": {
+    "gsm8k": {
+      "all": {
+        "events": 4335,
+        "phase_counts": {
+          "thinking": 3253,
+          "final_answer": 1082
+        },
+        "selected_score_quantiles": {
+          "min": -0.08402164373546839,
+          "p25": 24.198676257410852,
+          "median": 31.252802550327033,
+          "p75": 39.13273326877962,
+          "max": 90.21485758316669
+        },
+        "median_own_logp": -1.3666349314153194,
+        "median_strongest_rival_logp": -32.94227780750862,
+        "literal_let_me_prefix_count": 160,
+        "literal_let_me_prefix_fraction": 0.03690888119953864,
+        "literal_prefix_note": "Exact case-insensitive prefix after stripping whitespace; not a redundancy label.",
+        "top_selected_roots": [
+          [
+            " the",
+            186
+          ],
+          [
+            " that",
+            130
+          ],
+          [
+            " if",
+            123
+          ],
+          [
+            " in",
+            101
+          ],
+          [
+            " let",
+            99
+          ],
+          [
+            " need",
+            97
+          ],
+          [
+            " ",
+            89
+          ],
+          [
+            " I",
+            83
+          ],
+          [
+            " maybe",
+            77
+          ],
+          [
+            " Let",
+            73
+          ],
+          [
+            " So",
+            66
+          ],
+          [
+            ",",
+            53
+          ],
+          [
+            " \"",
+            52
+          ],
+          [
+            " But",
+            47
+          ],
+          [
+            " total",
+            45
+          ]
+        ],
+        "top_selected_blocks": [
+          [
+            " let me check if there's",
+            10
+          ],
+          [
+            " if that's the case,",
+            10
+          ],
+          [
+            "I think that's correct.",
+            7
+          ],
+          [
+            " I think my calculation is correct",
+            7
+          ],
+          [
+            " \"1/4 times more",
+            7
+          ],
+          [
+            " I think the answer is ",
+            6
+          ],
+          [
+            " can break the problem into two",
+            6
+          ],
+          [
+            " phrased as \"how",
+            5
+          ],
+          [
+            " Let me check if there's",
+            5
+          ],
+          [
+            " to be thorough, let me",
+            5
+          ],
+          [
+            " I need to check if there",
+            5
+          ],
+          [
+            " need to follow a step-by",
+            5
+          ],
+          [
+            " if there's another way.",
+            5
+          ],
+          [
+            "I think that's solid.",
+            4
+          ],
+          [
+            " without more context, it's",
+            4
+          ]
+        ],
+        "selected_all_digit_root_count": 3
+      },
+      "top_decile": {
+        "events": 434,
+        "phase_counts": {
+          "thinking": 422,
+          "final_answer": 12
+        },
+        "selected_score_quantiles": {
+          "min": 47.0865893214941,
+          "p25": 49.598243640797136,
+          "median": 52.42823407384276,
+          "p75": 58.147300131387965,
+          "max": 90.21485758316669
+        },
+        "median_own_logp": -0.9760315036360225,
+        "median_strongest_rival_logp": -53.79040849946887,
+        "literal_let_me_prefix_count": 29,
+        "literal_let_me_prefix_fraction": 0.06682027649769585,
+        "literal_prefix_note": "Exact case-insensitive prefix after stripping whitespace; not a redundancy label.",
+        "top_selected_roots": [
+          [
+            " regardless",
+            23
+          ],
+          [
+            " Let",
+            16
+          ],
+          [
+            " let",
+            15
+          ],
+          [
+            " ph",
+            12
+          ],
+          [
+            " that",
+            12
+          ],
+          [
+            " if",
+            11
+          ],
+          [
+            " the",
+            10
+          ],
+          [
+            "Another",
+            8
+          ],
+          [
+            " in",
+            8
+          ],
+          [
+            "I",
+            8
+          ],
+          [
+            " each",
+            7
+          ],
+          [
+            " unless",
+            7
+          ],
+          [
+            " how",
+            7
+          ],
+          [
+            " So",
+            6
+          ],
+          [
+            " a",
+            6
+          ]
+        ],
+        "top_selected_blocks": [
+          [
+            " phrased as \"how",
+            4
+          ],
+          [
+            " regardless of the order, it",
+            3
+          ],
+          [
+            " in the wording: \"half",
+            3
+          ],
+          [
+            " Is that right? Let me",
+            2
+          ],
+          [
+            " unless there's some other constraint",
+            2
+          ],
+          [
+            " regardless of the method, it",
+            2
+          ],
+          [
+            "I think that's solid.",
+            2
+          ],
+          [
+            " that's correct.\n\nTherefore,",
+            2
+          ],
+          [
+            " $ S $ represent the number",
+            2
+          ],
+          [
+            " Let me check if there's",
+            2
+          ],
+          [
+            " Brinley has five tests",
+            2
+          ],
+          [
+            "Another way to think about it",
+            2
+          ],
+          [
+            " cars that drove through is x",
+            2
+          ],
+          [
+            " I think the standard interpretation is",
+            2
+          ],
+          [
+            "I think that's correct.",
+            2
+          ]
+        ],
+        "selected_all_digit_root_count": 0
+      },
+      "event_concentration": {
+        "distinct_questions": 100,
+        "largest_five_questions": [
+          [
+            "gsm8k/test/1052",
+            361
+          ],
+          [
+            "gsm8k/test/100",
+            324
+          ],
+          [
+            "gsm8k/test/1046",
+            232
+          ],
+          [
+            "gsm8k/test/1187",
+            222
+          ],
+          [
+            "gsm8k/test/552",
+            166
+          ]
+        ],
+        "top_five_fraction": 0.30103806228373703
+      }
+    },
+    "math500": {
+      "all": {
+        "events": 17677,
+        "phase_counts": {
+          "thinking": 13936,
+          "final_answer": 3741
+        },
+        "selected_score_quantiles": {
+          "min": -0.35108940867939964,
+          "p25": 21.34298974586636,
+          "median": 28.077697042550426,
+          "p75": 34.926595157943666,
+          "max": 79.7295286066219
+        },
+        "median_own_logp": -1.570323808118701,
+        "median_strongest_rival_logp": -29.92380217369646,
+        "literal_let_me_prefix_count": 996,
+        "literal_let_me_prefix_fraction": 0.05634440233071222,
+        "literal_prefix_note": "Exact case-insensitive prefix after stripping whitespace; not a redundancy label.",
+        "top_selected_roots": [
+          [
+            " the",
+            647
+          ],
+          [
+            " let",
+            613
+          ],
+          [
+            " if",
+            513
+          ],
+          [
+            " Let",
+            379
+          ],
+          [
+            " that",
+            345
+          ],
+          [
+            " maybe",
+            336
+          ],
+          [
+            " ",
+            293
+          ],
+          [
+            " in",
+            283
+          ],
+          [
+            " I",
+            264
+          ],
+          [
+            " think",
+            248
+          ],
+          [
+            ",",
+            218
+          ],
+          [
+            " we",
+            211
+          ],
+          [
+            "Let",
+            206
+          ],
+          [
+            " is",
+            182
+          ],
+          [
+            " So",
+            180
+          ]
+        ],
+        "top_selected_blocks": [
+          [
+            " let me check if there's",
+            25
+          ],
+          [
+            " think of region1 as the",
+            23
+          ],
+          [
+            "---\n\n### Step 4:",
+            22
+          ],
+          [
+            " 1, -1,",
+            21
+          ],
+          [
+            " let me check if there are",
+            20
+          ],
+          [
+            " hold on. Let me check",
+            19
+          ],
+          [
+            "---\n\n### Step 3:",
+            19
+          ],
+          [
+            "---\n\n### Step 2:",
+            17
+          ],
+          [
+            " I think my answer is correct",
+            12
+          ],
+          [
+            " let me check if there is",
+            12
+          ],
+          [
+            " think of it as the area",
+            12
+          ],
+          [
+            " hold on. Wait, the",
+            10
+          ],
+          [
+            " let me think again. Suppose",
+            10
+          ],
+          [
+            " 1 + 2 +",
+            10
+          ],
+          [
+            " maybe I made a mistake in",
+            9
+          ]
+        ],
+        "selected_all_digit_root_count": 62
+      },
+      "top_decile": {
+        "events": 1768,
+        "phase_counts": {
+          "thinking": 1712,
+          "final_answer": 56
+        },
+        "selected_score_quantiles": {
+          "min": 41.30767519120127,
+          "p25": 43.13373379603263,
+          "median": 45.56009545975121,
+          "p75": 49.47039472005873,
+          "max": 79.7295286066219
+        },
+        "median_own_logp": -1.3536436659196625,
+        "median_strongest_rival_logp": -47.22918291389942,
+        "literal_let_me_prefix_count": 177,
+        "literal_let_me_prefix_fraction": 0.1001131221719457,
+        "literal_prefix_note": "Exact case-insensitive prefix after stripping whitespace; not a redundancy label.",
+        "top_selected_roots": [
+          [
+            " let",
+            110
+          ],
+          [
+            " Let",
+            72
+          ],
+          [
+            " if",
+            53
+          ],
+          [
+            " I",
+            50
+          ],
+          [
+            " that",
+            41
+          ],
+          [
+            " in",
+            40
+          ],
+          [
+            " the",
+            35
+          ],
+          [
+            " hold",
+            33
+          ],
+          [
+            " is",
+            27
+          ],
+          [
+            " maybe",
+            27
+          ],
+          [
+            " for",
+            26
+          ],
+          [
+            " (",
+            24
+          ],
+          [
+            " there",
+            23
+          ],
+          [
+            " regardless",
+            23
+          ],
+          [
+            "$$",
+            20
+          ]
+        ],
+        "top_selected_blocks": [
+          [
+            "I think that's solid.",
+            7
+          ],
+          [
+            " hold on. Let me check",
+            7
+          ],
+          [
+            " let me check if there are",
+            5
+          ],
+          [
+            " regardless of the method, it",
+            4
+          ],
+          [
+            " let me check if there's",
+            4
+          ],
+          [
+            " I just thought of something.",
+            4
+          ],
+          [
+            " regardless of the method, I",
+            3
+          ],
+          [
+            " regardless of the method, the",
+            3
+          ],
+          [
+            " hold on. Wait, the",
+            3
+          ],
+          [
+            " if you don't have hair",
+            3
+          ],
+          [
+            "$$\n\\text{Total",
+            3
+          ],
+          [
+            "**Final Answer**\n\\boxed",
+            3
+          ],
+          [
+            " if I imagine this shape,",
+            3
+          ],
+          [
+            " hold on. Let me think",
+            3
+          ],
+          [
+            "$$\n= 2 \\",
+            3
+          ]
+        ],
+        "selected_all_digit_root_count": 8
+      },
+      "event_concentration": {
+        "distinct_questions": 100,
+        "largest_five_questions": [
+          [
+            "math500/test/precalculus/902.json",
+            860
+          ],
+          [
+            "math500/test/prealgebra/1733.json",
+            748
+          ],
+          [
+            "math500/test/intermediate_algebra/1350.json",
+            671
+          ],
+          [
+            "math500/test/geometry/465.json",
+            637
+          ],
+          [
+            "math500/test/prealgebra/1003.json",
+            633
+          ]
+        ],
+        "top_five_fraction": 0.20076936131696554
+      }
+    }
+  },
+  "sample_groups": {
+    "gsm8k/top_decile": {
+      "n": 25,
+      "label_counts": {
+        "L": 3,
+        "S": 20,
+        "M": 1,
+        "D": 0,
+        "U": 1
+      },
+      "surface_labels": 23,
+      "visible_incompatibility_counts": {
+        "Y": 22,
+        "N": 2,
+        "U": 1
+      },
+      "high_confidence_surface_incompatibility": 18,
+      "both_rivals_labeled_surface": 23,
+      "distinct_questions": 23,
+      "distinct_trajectories": 23,
+      "phase_counts": {
+        "thinking": 23,
+        "final_answer": 2
+      },
+      "selected_score_range": [
+        47.84211331955157,
+        63.73627362008847
+      ]
+    },
+    "gsm8k/uniform_all": {
+      "n": 25,
+      "label_counts": {
+        "L": 5,
+        "S": 20,
+        "M": 0,
+        "D": 0,
+        "U": 0
+      },
+      "surface_labels": 25,
+      "visible_incompatibility_counts": {
+        "Y": 19,
+        "N": 6
+      },
+      "high_confidence_surface_incompatibility": 15,
+      "both_rivals_labeled_surface": 24,
+      "distinct_questions": 21,
+      "distinct_trajectories": 23,
+      "phase_counts": {
+        "final_answer": 7,
+        "thinking": 18
+      },
+      "selected_score_range": [
+        4.0831330025851,
+        62.20932884223294
+      ]
+    },
+    "math500/top_decile": {
+      "n": 25,
+      "label_counts": {
+        "L": 6,
+        "S": 17,
+        "M": 1,
+        "D": 0,
+        "U": 1
+      },
+      "surface_labels": 23,
+      "visible_incompatibility_counts": {
+        "U": 1,
+        "Y": 20,
+        "N": 4
+      },
+      "high_confidence_surface_incompatibility": 20,
+      "both_rivals_labeled_surface": 23,
+      "distinct_questions": 19,
+      "distinct_trajectories": 22,
+      "phase_counts": {
+        "thinking": 24,
+        "final_answer": 1
+      },
+      "selected_score_range": [
+        41.496390989050276,
+        57.40282276785001
+      ]
+    },
+    "math500/uniform_all": {
+      "n": 25,
+      "label_counts": {
+        "L": 3,
+        "S": 21,
+        "M": 1,
+        "D": 0,
+        "U": 0
+      },
+      "surface_labels": 24,
+      "visible_incompatibility_counts": {
+        "Y": 21,
+        "N": 4
+      },
+      "high_confidence_surface_incompatibility": 19,
+      "both_rivals_labeled_surface": 24,
+      "distinct_questions": 18,
+      "distinct_trajectories": 22,
+      "phase_counts": {
+        "thinking": 18,
+        "final_answer": 7
+      },
+      "selected_score_range": [
+        0.678890006034635,
+        52.53100328776782
+      ]
+    },
+    "pooled/top_decile": {
+      "n": 50,
+      "label_counts": {
+        "L": 9,
+        "S": 37,
+        "M": 2,
+        "D": 0,
+        "U": 2
+      },
+      "surface_labels": 46,
+      "visible_incompatibility_counts": {
+        "Y": 42,
+        "U": 2,
+        "N": 6
+      },
+      "high_confidence_surface_incompatibility": 38,
+      "both_rivals_labeled_surface": 46,
+      "distinct_questions": 42,
+      "distinct_trajectories": 45,
+      "phase_counts": {
+        "thinking": 47,
+        "final_answer": 3
+      },
+      "selected_score_range": [
+        41.496390989050276,
+        63.73627362008847
+      ]
+    },
+    "pooled/uniform_all": {
+      "n": 50,
+      "label_counts": {
+        "L": 8,
+        "S": 41,
+        "M": 1,
+        "D": 0,
+        "U": 0
+      },
+      "surface_labels": 49,
+      "visible_incompatibility_counts": {
+        "Y": 40,
+        "N": 10
+      },
+      "high_confidence_surface_incompatibility": 34,
+      "both_rivals_labeled_surface": 48,
+      "distinct_questions": 39,
+      "distinct_trajectories": 45,
+      "phase_counts": {
+        "final_answer": 14,
+        "thinking": 36
+      },
+      "selected_score_range": [
+        0.678890006034635,
+        62.20932884223294
+      ]
+    }
+  },
+  "interpretations_not_supported": [
+    "Exact fraction of log-ratio caused by lexical/syntactic effects",
+    "Causal effect of a branch on total remaining generation",
+    "Population absence of reasoning-direction events",
+    "Treating model-assisted labels as independent human ground truth"
+  ],
+  "labeling_limits": "Word completion and malformed substitutions are directly visible evidence. Fluent substitutions labeled S only show expression-level differences, not a demonstrated syntax penalty. Some M cases also have surface mismatch. Five-token windows limit strategy identification.",
+  "sampling_limits": "Event-weighted sampling, with multiple events per question/trajectory; pooled table allocates equal sample counts to datasets and is not an event-frequency-weighted estimate across all 22012 events. The uniform-all sample can contain top-decile events; do not treat it as a low-score-only control."
+}

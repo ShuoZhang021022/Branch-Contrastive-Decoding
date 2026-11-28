@@ -1,0 +1,14 @@
+{
+  "exact_equal_continuation_comparisons": 3902,
+  "max_absolute_difference": 0.3252616731915623,
+  "difference_quantiles": [
+    0.0,
+    0.009194266746590074,
+    0.07669788468629127,
+    0.17755318865179995,
+    0.3252616731915623
+  ],
+  "above_0_25_count": 5,
+  "note": "Existing-log consistency only: same token continuation under same root, scored through diagonal rollout and cross teacher forcing. Cross-shape BF16 differences can occur.",
+  "publication_note": "Individual event examples are omitted from this public aggregate record; numerical aggregate values are unchanged."
+}

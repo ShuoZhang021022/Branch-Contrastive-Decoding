@@ -1,0 +1,25 @@
+{
+  "generation_source_fingerprint": "8775eea021f424e00525460a23bea01a75dedd2523dd5178b20751375d38a84e",
+  "bcd_source_hashes_match_completed_run": true,
+  "code_sha256": {
+    "__init__.py": "420c5feb7a8aada63b52848129039a442981590693b7707fd181155a59728211",
+    "__main__.py": "4a93633a6614985ed18bb0022a853b1b3cb47ab3fa228e6501730e92426df405",
+    "analysis.py": "46f0747fbbc303c0e7ee94a4459b1f7c68b8026c4fe5009e5c9917f6ff851928",
+    "backend.py": "7d35e7a2330d2fabad0498add7260a0a498e50456ca2f07bd00fa50daf003582",
+    "cache.py": "dabbc9793dbbe53702d3eab5afca973812a32d41fad228dcac6d7bd2407f3975",
+    "cli.py": "f1b677263b98ba087b529b982be693607e0db22426119741f99fd58c4f69c133",
+    "config.py": "19f88e9cac93d39b1d9f0a8eb40f73de800086559acd6e396b6b8cdc320644f8",
+    "data.py": "c7a68d2d301843a0c32a4e8262f55e00edf48a20dadb7f5e234c842793ab28c4",
+    "decoder.py": "7a1f1fdc0561838eb934d6aa0e77f10d890f883fbf048c79dd52f26d07c2609d",
+    "diagnostics.py": "4d8d226d37f35f44339b65f4852fe0511e36c11a8bee86b25c7bcbe932096b87",
+    "grading.py": "c78b7546059a18db17972e5ff88b940e5d597bb2c987058067b3d8342da12950",
+    "hardware.py": "a30a13777e0373f9afa35ec9701de42f0c5c4b4e6e6153508cbd754f04995bbd",
+    "io.py": "dbdb3a10b35e8277dad6fdceb933afc31d077c9c1b7b7e19f0f0e74c525cdff6",
+    "numerics_audit.py": "c03b8219774527973d52770eab1122dc2d1b02dbbcb1865b26eaf0374d5b1486",
+    "plan.py": "d068ed8eb23dbee18b33f9a9a255874611a4cb7dd0d06282ca92460b474229a8",
+    "policy.py": "5f6660016c0b6e8a0d09d295d62925594507ddd34c940ffa9b8e362f4308a549",
+    "runner.py": "05eef2e0ef04f5629a6126a811918895cc1e2c69c22c1102b903b4b134f87f35",
+    "worker.py": "87d5d99c92b26288018bd729d74d605684a14bfcce1709c3b81bb7ace663efda"
+  },
+  "publication_changes": "English documentation, publication packaging, and a derived CSV table only; frozen bcd implementation unchanged."
+}

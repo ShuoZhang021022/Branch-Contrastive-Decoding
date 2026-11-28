@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "branch-contrastive-decoding"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Auditable whole-rollout branch contrastive decoding experiments"
+
+[project.scripts]
+bcd = "bcd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bcd*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

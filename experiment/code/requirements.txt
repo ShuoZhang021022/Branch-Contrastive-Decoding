@@ -1,0 +1,15 @@
+# Install torch separately using the CUDA wheel command in README.md.
+transformers==4.57.1
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+datasets==4.4.1
+accelerate==1.11.0
+safetensors==0.6.2
+numpy==2.2.6
+matplotlib==3.10.7
+math-verify==0.8.0
+latex2sympy2_extended==1.10.2
+antlr4-python3-runtime==4.13.2
+sympy==1.14.0
+pytest==8.4.2
+
